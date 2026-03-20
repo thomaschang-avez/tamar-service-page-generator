@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Avenue Z Service Page Generator
 
-## Getting Started
+Internal tool for Avenue Z's marketing team to generate on-brand service/landing pages. Fill out the form, get back WordPress-ready HTML that matches the Avenue Z design system.
 
-First, run the development server:
+**Built for:** Tamar Terell, Brand & Marketing Lead
+
+## What It Does
+
+- Form-based UI to input service page content (hero, value props, process steps, icon grid, CTAs)
+- Calls Groq API (Llama 3.3 70B) to generate complete HTML with inline styles
+- Live preview + raw HTML view with one-click copy
+- Output matches the Avenue Z hospitality LP structure and brand guidelines
+
+## Local Setup
 
 ```bash
+# Install dependencies
+npm install
+
+# Add your Groq API key
+# Edit .env.local and replace "your_key_here" with your actual key
+# Get a key at https://console.groq.com/keys
+
+# Run dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push this repo to GitHub
+2. Import the repo in [Vercel](https://vercel.com/new)
+3. Add environment variable: `GROQ_API_KEY` = your Groq API key
+4. Deploy
 
-## Learn More
+## Stack
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js 14 (App Router)
+- Tailwind CSS
+- Groq API (Llama 3.3 70B Versatile)
+- TypeScript
